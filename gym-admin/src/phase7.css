@@ -1,0 +1,17 @@
+.p7-layout, .p7-body { display: grid; gap: 1rem; min-width: 0; }
+.p7-body { padding: 1rem; }
+.p7-layout input, .p7-layout select, .p7-layout textarea { min-width: 0; max-width: 100%; }
+.p7-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .85rem; align-items: end; }
+.p7-form > button { justify-self: start; }
+.p7-check { display: flex; gap: .5rem; align-items: center; min-height: 2.4rem; }
+.p7-search { max-width: 24rem; }
+.p7-actions, .p7-toolbar { display: flex; gap: .5rem; flex-wrap: wrap; }
+.p7-toolbar { align-items: end; }
+.p7-message { padding: .7rem; background: #eef7f2; color: #134636; overflow-wrap: anywhere; }
+.p7-kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(14rem,1fr); gap: .75rem; overflow-x: auto; padding-bottom: .45rem; }
+.p7-kanban section { background: #f3f6f4; padding: .65rem; border-radius: .55rem; min-width: 0; }
+.p7-kanban section h3 { font-size: .94rem; margin: 0 0 .5rem; }
+.p7-kanban article { background: white; border: 1px solid #dce6df; padding: .55rem; margin-bottom: .5rem; border-radius: .4rem; display: grid; gap: .4rem; }
+.p7-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .75rem; }
+.p7-metrics article { display: grid; gap: .3rem; background: white; border: 1px solid #dce6df; padding: .8rem; border-radius: .5rem; }
+.p7-metrics article strong { font-size: 1.35rem; }

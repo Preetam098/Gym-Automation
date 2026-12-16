@@ -1,0 +1,39 @@
+name: gym-ledger-staging
+services:
+  mongo:
+    image: mongo:8
+    command: ["mongod", "--replSet", "gymStage", "--bind_ip_all"]
+    volumes:
+      - ledger_stage_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch(e) { if(e.codeName === 'NotYetInitialized') rs.initiate({_id:'gymStage',members:[{_id:0,host:'mongo:27017'}]}); else throw e }; if(!db.hello().isWritablePrimary) quit(1)"]
+      interval: 4s
+      timeout: 6s
+      retries: 30
+  gym-admin:
+    build: ./gym-admin
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4283:4173"
+    environment:
+      ADMIN_HOST: 0.0.0.0
+      ADMIN_PORT: "4173"
+      ADMIN_USERNAME: ${GYM_STAGING_ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${GYM_STAGING_ADMIN_PASSWORD:?Use dedicated isolated admin credentials}
+      MONGODB_URI: mongodb://mongo:27017/?replicaSet=gymStage
+      MONGODB_DB: gym_owner_staging_scale
+      N8N_MODE: demo
+      GYM_OWNER_ENABLED: "true"
+      GYM_OWNER_INSECURE_LOCAL: "true"
+      GYM_NORMALIZED_LEDGER: "true"
+      GYM_PHASE_3_ENABLED: "true"
+      GYM_PHASE_4_ENABLED: "true"
+      GYM_PHASE_5_ENABLED: "true"
+      GYM_PHASE_6_ENABLED: "true"
+      GYM_PHASE_4_SCHEDULER: "false"
+      GYM_PROVIDER_TRAFFIC: mock
+      GYM_INTEGRATION_KEY: ${GYM_INTEGRATION_KEY:?Use a dedicated isolated encryption key}
+volumes:
+  ledger_stage_data:

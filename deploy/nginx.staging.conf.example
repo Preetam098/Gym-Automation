@@ -1,0 +1,19 @@
+# Copy into the approved staging vhost after replacing placeholders.
+# Keep this host restricted to the staging VPN or approved tester IPs.
+server {
+    listen 443 ssl;
+    server_name staging.example.invalid;
+    ssl_certificate /path/to/approved/staging/fullchain.pem;
+    ssl_certificate_key /path/to/approved/staging/privkey.pem;
+
+    allow 192.0.2.10/32;  # Replace with approved tester/VPN range.
+    deny all;
+
+    location / {
+        proxy_pass http://127.0.0.1:4183;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+}

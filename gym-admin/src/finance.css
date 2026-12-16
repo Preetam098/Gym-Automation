@@ -1,0 +1,20 @@
+.f6{--f6-ink:#19382b;--f6-soft:#eef7f0;--f6-line:#d8e8db;--f6-muted:#527062;color:var(--f6-ink);min-width:0}
+.f6 h2,.f6 h3{letter-spacing:-.025em;margin:0 0 10px}.f6 p{margin:8px 0}
+.f6-panel{background:white;border:1px solid var(--f6-line);padding:18px;border-radius:14px;margin:0 0 13px;min-width:0}
+.f6-panel .f6-panel{padding:14px;margin:12px 0}
+.f6-nav,.f6-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px}.f6-actions{margin:10px 0}
+.f6-nav button,.f6-actions a{text-decoration:none}
+.f6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin:10px 0}
+.f6-wide{grid-column:1/-1}
+.f6-metrics,.f6-report{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px;margin:12px 0}
+.f6-metrics article,.f6-report div{padding:12px;display:grid;align-content:start;gap:6px;background:var(--f6-soft);border:1px solid var(--f6-line);border-radius:9px}
+.f6-metrics strong{font-size:clamp(17px,2.25vw,23px);overflow-wrap:anywhere}.f6-metrics span,.f6 .f6-muted{color:var(--f6-muted)}.f6-report dt{color:var(--f6-muted)}
+.f6-report dd{margin:0;font-weight:700}
+.f6-table{overflow:auto;margin:9px 0}.f6-table table{width:100%;border-collapse:collapse}.f6-table th,.f6-table td{vertical-align:middle;text-align:left;padding:8px;border-bottom:1px solid var(--f6-line)}
+.f6-table th{background:var(--f6-soft);white-space:nowrap}.f6-table .f6-actions{margin:0}
+.f6-form{margin:10px 0;padding:10px;border-radius:10px;background:#f8fbf9}
+.f6-tag{display:inline-flex;white-space:nowrap;padding:4px 8px;border-radius:12px;background:var(--f6-soft);font-size:12px;color:#20583a}
+.f6-tag.bad,.f6-error{background:#ffede9;color:#8d3422}.f6-tag.warning{background:#fff0cb;color:#765010}.f6-note{background:#e5f3e9;color:#1d563a}.f6-error,.f6-note{border-radius:8px;padding:9px}
+.f6-chart{padding:12px;background:var(--f6-soft);border-radius:11px;min-width:0}.f6-bar{display:grid;align-items:center;gap:6px;grid-template-columns:minmax(70px,1fr) minmax(22px,1fr) minmax(70px,auto);width:100%;padding:5px 2px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left}
+.f6-bar i{display:block;height:11px;border-radius:4px;background:#2a8561}.f6-bar strong{text-align:right}
+@media(max-width:650px){.f6-panel{padding:11px}.f6-actions a,.f6-actions button,.f6-nav button{min-height:38px}.f6 .f6-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.f6-bar strong{font-size:12px}}

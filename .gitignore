@@ -1,0 +1,38 @@
+# ── Secrets (NEVER commit) ──────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.env
+.staging-private/
+
+# ── Dependencies & build output ─────────────────────────────────
+node_modules/
+dist/
+build/
+.cache/
+
+# ── Logs ────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+logs/
+
+# ── Editor / OS ─────────────────────────────────────────────────
+.claude/
+.cursor/
+.DS_Store
+Thumbs.db
+*.swp
+
+# ── Backups & archives ──────────────────────────────────────────
+*.zip
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+*.pre-*
+
+# ── Test & coverage artifacts ───────────────────────────────────
+coverage/
+.nyc_output/
+playwright-report/
+test-results/

@@ -1,0 +1,55 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.5.6
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      TZ: Asia/Kolkata
+      GENERIC_TIMEZONE: Asia/Kolkata
+      N8N_EDITOR_BASE_URL: http://localhost:15678
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: "1"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  gym-admin-mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27028:27017"
+    volumes:
+      - gym_admin_data:/data/db
+
+  gym-admin:
+    build:
+      context: ./gym-admin
+      dockerfile: Dockerfile
+    image: gym-admin:latest
+    restart: unless-stopped
+    depends_on:
+      - gym-admin-mongo
+    ports:
+      - "127.0.0.1:4173:4173"
+    environment:
+      ADMIN_HOST: 0.0.0.0
+      ADMIN_PORT: "4173"
+      MONGODB_URI: mongodb://gym-admin-mongo:27017
+      N8N_MODE: connected
+      GYM_REGISTRATION_PHASE_ONE: ${GYM_REGISTRATION_PHASE_ONE:-false}
+      N8N_BASE_URL: http://n8n:5678
+      N8N_EDITOR_URL: http://localhost:5678
+      N8N_API_KEY: ${N8N_API_KEY}
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GYM_OWNER_ENABLED: ${GYM_OWNER_ENABLED:-false}
+      GYM_PHASE_3_ENABLED: ${GYM_PHASE_3_ENABLED:-false}
+      GYM_PROVIDER_TRAFFIC: ${GYM_PROVIDER_TRAFFIC:-mock}
+      GYM_OWNER_INSECURE_LOCAL: ${GYM_OWNER_INSECURE_LOCAL:-false}
+      GYM_INTEGRATION_KEY: ${GYM_INTEGRATION_KEY}
+      GYM_APPROVED_SMTP_HOSTS: ${GYM_APPROVED_SMTP_HOSTS}
+      GYM_PUBLIC_ORIGIN: ${GYM_PUBLIC_ORIGIN:-}
+
+volumes:
+  n8n_data:
+  gym_admin_data:

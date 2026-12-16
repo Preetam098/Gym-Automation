@@ -1,0 +1,66 @@
+{
+  "Signups": [
+    "Timestamp",
+    "Full Name",
+    "WhatsApp Number",
+    "Plan",
+    "Joining Date",
+    "WhatsApp Opt-in"
+  ],
+  "Members": [
+    "Member ID",
+    "Full Name",
+    "WhatsApp Number",
+    "Plan",
+    "Joining Date",
+    "Expiry Date",
+    "WhatsApp Opt-in",
+    "Joining Balance",
+    "Renewal Credit",
+    "Plan Fee",
+    "Plan Months",
+    "Signup Key",
+    "Last Payment Date",
+    "Next Plan",
+    "Renewal Plan",
+    "Renewal Fee",
+    "Renewal Months"
+  ],
+  "Payments": [
+    "Member ID",
+    "Amount",
+    "Method",
+    "Reference",
+    "Payment Date",
+    "Verified",
+    "Status",
+    "Note",
+    "Processed At",
+    "Renewal Plan"
+  ],
+  "Notifications": [
+    "Key",
+    "Channel",
+    "Date",
+    "Status",
+    "Provider ID",
+    "Note"
+  ],
+  "Plans": [
+    "Plan",
+    "Duration (Months)",
+    "Fee (INR)",
+    "Active"
+  ],
+  "Enquiries": [
+    "Timestamp",
+    "Full Name",
+    "Mobile Number",
+    "Visit Date",
+    "Interested Plan",
+    "Next Follow-up Date",
+    "WhatsApp Follow-up Permission",
+    "Notes",
+    "Status"
+  ]
+}

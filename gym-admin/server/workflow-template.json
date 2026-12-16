@@ -1,0 +1,298 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "ec53d542-a932-4381-b44d-964faef3ee86",
+      "name": "Every 1 Minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        352
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a24b6f13-5434-4b22-8c5d-375bb405bd4c",
+      "name": "Manual Test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": ""
+      },
+      "id": "6eb0ae94-32f3-4478-9264-504e7f68e186",
+      "name": "Gym Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ \"https://sheets.googleapis.com/v4/spreadsheets/\" + $json.spreadsheetId + \"/values:batchGet?ranges=Signups!A:F&ranges=Members!A:Q&ranges=Payments!A:J&ranges=Notifications!A:F&ranges=Plans!A:D&ranges=Enquiries!A:I&valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER\" }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "id": "247899a6-588e-448f-9e55-c1eefabb3ccd",
+      "name": "Read Gym Sheets",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        464
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "jsCode": ""
+      },
+      "id": "c838abc3-5dc8-4bb3-beb5-b24a34ff8fc7",
+      "name": "Plan Gym Updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const plan = $input.first().json;\nreturn plan.dryRun || !plan.updates.length ? [] : [{ json: { updates: plan.updates } }];"
+      },
+      "id": "0a63b399-4d97-497e-aa9a-39e64fe92a8a",
+      "name": "Write Gate - Dry Run Safe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ \"https://sheets.googleapis.com/v4/spreadsheets/\" + $('Gym Settings').first().json.spreadsheetId + \"/values:batchUpdate\" }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ valueInputOption: \"RAW\", data: $json.updates }) }}",
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "id": "d0690ace-3b10-40fe-9936-5d9c1b2cce44",
+      "name": "Commit Rows and Reserve Notifications",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $('Plan Gym Updates').first().json.notices\n  .filter(notice => notice.channel === 'EMAIL')\n  .map(notice => ({ json: notice, pairedItem: { item: 0 } }));"
+      },
+      "id": "9312533a-8f1b-416d-86d5-50e3a17ee016",
+      "name": "Owner Email Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Gym Settings').first().json.fromEmail }}",
+        "toEmail": "={{ $('Gym Settings').first().json.ownerEmail }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "343cdd51-2bec-4707-9f82-8688db2ef50f",
+      "name": "Send Owner Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1696,
+        592
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { row } = $('Owner Email Queue').first().json;\nconst result = $input.first().json;\nconst accepted = Array.isArray(result.accepted) && result.accepted.length > 0;\nconst status = accepted ? 'ACCEPTED' :\n  result.rejected?.length ? 'FAILED' : 'UNKNOWN';\nreturn [{ json: { updates: [{\n  range: 'Notifications!D' + row + ':F' + row,\n  values: [[status, accepted ? (result.messageId ?? '') : '',\n    accepted ? '' : 'Check SMTP provider logs before retrying.']],\n}] } }];"
+      },
+      "id": "182bd4af-ded6-481b-b31a-470f23eb6f52",
+      "name": "Collect Email Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1936,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ \"https://sheets.googleapis.com/v4/spreadsheets/\" + $('Gym Settings').first().json.spreadsheetId + \"/values:batchUpdate\" }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ valueInputOption: \"RAW\", data: $json.updates }) }}",
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "id": "f6133354-3327-40d5-afe0-d8f7c510c17d",
+      "name": "Log Email Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2176,
+        592
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Test": {
+      "main": [
+        [
+          {
+            "node": "Gym Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gym Settings": {
+      "main": [
+        [
+          {
+            "node": "Read Gym Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Gym Sheets": {
+      "main": [
+        [
+          {
+            "node": "Plan Gym Updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan Gym Updates": {
+      "main": [
+        [
+          {
+            "node": "Write Gate - Dry Run Safe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Gate - Dry Run Safe": {
+      "main": [
+        [
+          {
+            "node": "Commit Rows and Reserve Notifications",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Rows and Reserve Notifications": {
+      "main": [
+        [
+          {
+            "node": "Owner Email Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner Email Queue": {
+      "main": [
+        [
+          {
+            "node": "Send Owner Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Owner Email": {
+      "main": [
+        [
+          {
+            "node": "Collect Email Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Email Status": {
+      "main": [
+        [
+          {
+            "node": "Log Email Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 1 Minute": {
+      "main": [
+        [
+          {
+            "node": "Gym Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

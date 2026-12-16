@@ -1,0 +1,5 @@
+{
+  "Signups": ["Email Address", "Processing Status", "Error Reason", "Processed At", "Member ID"],
+  "Members": ["Registration Timestamp", "Email Address", "Membership Status", "Payment Status", "Membership Start Date"],
+  "Automation": ["Revision"]
+}

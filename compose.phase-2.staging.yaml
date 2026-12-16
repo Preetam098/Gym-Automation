@@ -1,0 +1,39 @@
+name: gym-owner-staging
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - owner_staging_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1}).ok"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  gym-admin:
+    build: ./gym-admin
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4183:4173"
+    environment:
+      ADMIN_HOST: 0.0.0.0
+      ADMIN_PORT: "4173"
+      ADMIN_USERNAME: ${GYM_STAGING_ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${GYM_STAGING_ADMIN_PASSWORD:?Set a dedicated staging admin password}
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: gym_owner_staging
+      N8N_MODE: demo
+      GYM_OWNER_ENABLED: "true"
+      GYM_OWNER_INSECURE_LOCAL: "true"
+      GYM_PUBLIC_ORIGIN: ${GYM_PUBLIC_ORIGIN:-}
+      GYM_TRUST_PROXY_IP: ${GYM_TRUST_PROXY_IP:-}
+      GYM_PHASE_3_ENABLED: ${GYM_PHASE_3_ENABLED:-false}
+      GYM_INTEGRATION_KEY: ${GYM_INTEGRATION_KEY:-}
+      GYM_PROVIDER_TRAFFIC: mock
+      GYM_PHASE_6_ENABLED: ${GYM_PHASE_6_ENABLED:-true}
+      GYM_PHASE_5_ENABLED: ${GYM_PHASE_5_ENABLED:-true}
+      GYM_PHASE_4_ENABLED: ${GYM_PHASE_4_ENABLED:-true}
+      GYM_PHASE_4_SCHEDULER: ${GYM_PHASE_4_SCHEDULER:-true}
+volumes:
+  owner_staging_data:

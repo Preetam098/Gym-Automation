@@ -1,0 +1,31 @@
+.p3-screen, .p3-config { min-width: 0; }
+.p3-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:16px; }
+.p3-card, .p3-config, .p3-box { padding:16px; border:1px solid #dfe7e1; border-radius:14px; background:#fff; color:#172e24; }
+.p3-card header { display:flex; align-items:flex-start; justify-content:space-between; }
+.p3-card h2, .p3-box h2 { margin:0 0 9px; font-size:19px; letter-spacing:-.025em; }
+.p3-card p, .p3-hint { color:#51665c; font-size:13px; margin:6px 0 10px !important; }
+.p3-card dl { display:grid; grid-template-columns:auto 1fr; gap:5px 8px; margin:12px 0; font-size:12px; }
+.p3-card dd { margin:0; overflow-wrap:anywhere; }
+.p3-badge { display:inline-flex; padding:3px 8px; border-radius:20px; color:#41554b; background:#edf3ef; font-size:12px; white-space:nowrap; }
+.p3-badge.good { color:#185337; background:#e0f1e6; }
+.p3-badge.bad { color:#952f26; background:#f9eae6; }
+.p3-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; width:100%; margin:11px 0 13px; }
+.p3-config form, .p3-form, .p3-upi { margin:12px 0; }
+.p3-form { display:grid; gap:9px; justify-items:start; }
+.p3-form .ow-actions, .p3-box .ow-actions { margin:8px 0; }
+.p3-hint, .p3-note, .p3-error { overflow-wrap:anywhere; }
+.p3-note, .p3-error { padding:8px 12px; border-radius:8px; margin:8px 0 !important; }
+.p3-note { color:#145537; background:#e9f5ed; }
+.p3-error { color:#8d3029; background:#fff0ed; }
+.p3-table { overflow-x:auto; }
+.p3-table table { border-collapse:collapse; width:100%; }
+.p3-table th,.p3-table td { text-align:left; padding:9px 10px; border-bottom:1px solid #edf2ed; }
+.p3-table th { background:#f4f8f5; color:#4c6356; font-size:12px; white-space:nowrap; }
+.p3-offsets { display:flex; flex-wrap:wrap; gap:6px 14px; }
+.p3-preview, .p3-stream { padding:12px; background:#eff6f1; width:100%; border-radius:9px; white-space:pre-wrap; }
+.p3-stream p { margin:8px 0; }
+.p3-upi img { display:block; width:min(100%,230px); margin:10px 0; }
+.p3-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:8px; }
+.p3-stats div { background:#f3f8f4; padding:9px 11px; border:1px solid #e3ebe5; border-radius:8px; }
+.p3-stats dd { font-weight:700; margin:2px 0; }
+@media(max-width:680px) { .p3-fields { grid-template-columns:1fr; } .p3-card, .p3-config, .p3-box { padding:12px; } }

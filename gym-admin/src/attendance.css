@@ -1,0 +1,36 @@
+.a5{--a5-ink:#17352a;--a5-muted:#526c60;--a5-line:#d8e7dd;--a5-soft:#eff7f1;min-width:0;color:var(--a5-ink)}
+.a5 h2,.a5 h3,.a5 h1{margin:0 0 .55em;letter-spacing:-.027em}.a5 p{margin:8px 0;color:inherit}
+.a5-panel{min-width:0;background:white;border:1px solid var(--a5-line);border-radius:14px;padding:18px;margin:0 0 14px}
+.a5-subpanel{background:var(--a5-soft);border:1px solid var(--a5-line);padding:14px;border-radius:12px;margin:14px 0}
+.a5-nav,.a5-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.a5-actions{margin:10px 0}.a5-actions .ow-field{width:auto;flex:1 1 195px}.a5-actions a{text-decoration:none}
+.a5-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.a5-metrics article{display:grid;gap:7px;background:var(--a5-soft);padding:13px;border-radius:10px;border:1px solid var(--a5-line)}
+.a5-metrics strong{font-size:25px;font-weight:750}.a5-metrics span,.a5 .a5-muted{color:var(--a5-muted)}
+.a5-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px;margin:12px 0}
+.a5-error,.a5-note{padding:10px;border-radius:8px;background:#fceee9;color:#872f22}.a5 .a5-note{background:#e7f5ea;color:#175936}
+.a5-table{overflow:auto;margin:9px 0}.a5-table table{width:100%;border-collapse:collapse}.a5-table th,.a5-table td{padding:9px 10px;border-bottom:1px solid var(--a5-line);text-align:left}.a5-table th{background:var(--a5-soft);white-space:nowrap}
+.a5-pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:12px;background:#e1f4e7;color:#205e39}.a5-pill.blue{background:#e4effa;color:#184e80}.a5-pill.yellow{background:#fff0cc;color:#715000}.a5-pill.red{background:#fce7e5;color:#913229}
+.a5-scanner{aspect-ratio:16/9;max-height:420px;position:relative;background:#1b3029;border-radius:13px;overflow:hidden;color:white;display:grid;place-content:center}
+.a5-scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.a5-scanner div{z-index:1;align-self:end;background:#17352ae8;color:white;padding:7px 11px;border-radius:8px;position:absolute;bottom:12px;left:12px;font-size:13px}
+.a5-result{padding:14px;background:var(--a5-soft);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.a5-selection{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;max-height:205px;overflow:auto}
+.a5-photo{height:44px;width:44px;object-fit:cover;border-radius:8px}
+.a5-card{max-width:460px;background:#edf7f0;border:1px solid var(--a5-line);border-radius:14px;overflow:hidden;margin:14px 0;color:#174933}
+.a5-card header{background:#174933;color:white;display:flex;gap:10px;align-items:center;padding:13px}
+.a5-card header strong{flex:1;font-size:16px}.a5-card header img{width:37px;height:31px;object-fit:contain}.a5-card>div{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px 14px}.a5-card-qr{width:min(34%,132px);height:auto}.a5-card footer{padding:8px 14px;font-size:11px}
+.a5-chart{margin:13px 0;background:var(--a5-soft);border-radius:12px;padding:12px}
+.a5-bar{display:grid;align-items:center;grid-template-columns:minmax(50px,88px) minmax(30px,1fr) 40px;gap:6px;width:100%;padding:4px;background:none;border:0;text-align:left;color:#164231;cursor:pointer}
+.a5-bar i{display:block;height:13px;background:#358364;border-radius:4px}.a5-bar strong{text-align:right}.a5-bar[aria-pressed=true]{outline:1px solid #2d7b58;border-radius:5px}
+.a5-kiosk{width:min(95%,310px);height:auto}.a5-public{min-height:100vh;display:grid;place-items:center;padding:12px;background:#e9f5ef}.a5-public .a5-panel{width:min(100%,470px);padding:22px}.a5-form{display:grid;gap:12px}
+@media(max-width:680px){.a5-panel{padding:12px}.a5-actions .ow-primary,.a5-actions .ow-secondary{min-height:42px}.a5-card>div{padding:9px}.a5-nav{gap:5px}}
+@media print{body:has(.a5-card) *{visibility:hidden}body:has(.a5-card) .a5-card,body:has(.a5-card) .a5-card *{visibility:visible}
+body:has(.a5-card) .a5-card{position:absolute;top:12mm;left:12mm;width:90mm;box-shadow:none;print-color-adjust:exact}}
+
+.a5-calendar{max-width:530px;background:var(--a5-soft);border:1px solid var(--a5-line);border-radius:10px;padding:12px;margin-bottom:12px}
+.a5-calendar header{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:9px}
+.a5-calendar header button{font-size:12px;padding:5px 7px}
+.a5-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.a5-calendar-grid strong{font-size:11px;margin:3px 0}
+.a5-calendar-grid button{justify-content:center;min-height:33px;padding:3px;font-size:12px}
+.a5-calendar-grid button[aria-pressed=true]{background:#174933;color:#fff;border-color:#174933}
